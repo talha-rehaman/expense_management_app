@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Expenses — know where every rupee goes</title>
+<meta name="description" content="A free, private expense tracker for Android. Budgets, recurring bills, receipt photos, reports and backups — all on your phone, no account needed.">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  document.documentElement.classList.remove('no-js');
+  (function () {
+    var s = null; try { s = localStorage.getItem('theme'); } catch (e) {}
+    var d = s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', d);
+  })();
+</script>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><path d="M16 13h2"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 9v9"/><path d="M17 5v13"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M12 13v8"/><path d="m8 17 4-4 4 4"/><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 2v7a3 3 0 0 0 3 3v10M9 2v7M6 2v7M17 22V2c-2.5 2-4 5-4 9 0 2 1 3 4 3"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="5" cy="11" r="2"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="19" cy="11" r="2"/><path d="M12 12c-3 0-6 3-5 6 .5 1.5 2 2 5 2s4.5-.5 5-2c1-3-2-6-5-6z"/></symbol>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="icon.png" alt="" width="36" height="36">My Expenses</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#see">In action</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul></nav>
+    <div class="nav-right">
+      <button class="theme" id="theme" aria-label="Switch light or dark theme"><svg class="ic moon"><use href="#i-moon"/></svg><svg class="ic sun"><use href="#i-sun"/></svg></button>
+      <a class="btn btn-dark btn-sm" href="#download"><svg class="ic"><use href="#i-down"/></svg>Get the app</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ═══════════ HERO ═══════════ -->
+<div class="hero">
+  <div class="beams" aria-hidden="true"><i></i><i></i></div>
+  <canvas class="bgfx" id="bgfx" aria-hidden="true"></canvas>
+
+  <div class="wrap hero-in">
+    <a class="badge reveal" href="#features"><b>NEW</b> Recurring bills, receipts &amp; backups <svg class="ic"><use href="#i-arrow"/></svg></a>
+    <h1 class="reveal" style="--d:.08s">Know where every <span class="rot" id="rot"><span class="rot-in" id="rotIn"><em class="serif">rupee</em><em class="serif">paisa</em><em class="serif">bill</em><em class="serif">coffee</em><em class="serif">rent</em></span></span> goes.</h1>
+    <p class="lead reveal" style="--d:.16s">A calm, private expense tracker for your phone. Set a budget, log spending in seconds, and see the full picture — with no account and no ads.</p>
+    <div class="cta reveal" style="--d:.24s">
+      <a class="btn btn-dark btn-lg" href="#download"><svg class="ic"><use href="#i-down"/></svg>Download for Android</a>
+      <a class="btn btn-ghost btn-lg" href="#see">See it in action <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="checks reveal" style="--d:.32s">
+      <span><svg class="ic"><use href="#i-check"/></svg>Free</span>
+      <span><svg class="ic"><use href="#i-check"/></svg>No account</span>
+      <span><svg class="ic"><use href="#i-check"/></svg>No ads</span>
+      <span><svg class="ic"><use href="#i-check"/></svg>Data stays on your phone</span>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="fx" aria-hidden="true"><div class="floor"></div><div class="spot"></div><svg class="links" viewBox="0 0 1200 640" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#8b83ff" stop-opacity=".1"/><stop offset="1" stop-color="#2dd4bf" stop-opacity=".8"/></linearGradient></defs><path id="p1" d="M290 185 C400 185 410 300 468 300"/><path id="p2" d="M910 145 C800 145 790 270 732 270"/><path id="p3" d="M870 365 C800 365 790 380 734 380"/><path id="p4" d="M330 395 C400 395 400 400 466 400"/><circle r="3.5" fill="#fff"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle><circle r="3.5" fill="#fff"><animateMotion dur="3.8s" begin="-1s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle><circle r="3.5" fill="#fff"><animateMotion dur="3s" begin="-2s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle><circle r="3.5" fill="#fff"><animateMotion dur="3.4s" begin="-.5s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle></svg><i class="pr"></i><i class="pr"></i><i class="pr"></i><i class="pr"></i><div class="bubbles" id="bubbles"></div></div>
+      <div class="float f-a"><div class="tile" style="background:var(--amber-soft);color:var(--amber)"><svg class="ic"><use href="#i-bell"/></svg></div><div><small>Budget alert</small><strong>80% of limit used</strong><div class="mini-bar"><i></i></div></div></div>
+      <div class="float f-b"><div class="tile" style="background:var(--brand-soft);color:var(--brand)"><svg class="ic"><use href="#i-repeat"/></svg></div><div><small>Recurring · monthly</small><strong>Rent added today</strong></div></div>
+      <div class="float f-c"><div class="ring" style="--p:100%"><svg class="ic"><use href="#i-check"/></svg></div><div><small>Backup</small><strong>Saved to a file</strong></div></div>
+      <div class="float f-d"><div class="tile" style="background:var(--green-soft);color:var(--green)"><svg class="ic"><use href="#i-camera"/></svg></div><div><small>Receipt</small><strong>Photo attached</strong></div></div>
+      <div class="phone-tilt" id="heroPhone">
+        <figure class="phone" style="--w:270px"><div class="screen"><img src="screens/home.webp" alt="Home screen of My Expenses showing balance, income and expenses" width="600" height="1333" fetchpriority="high"><div class="toast" id="toast" aria-hidden="true"><i id="toastI"></i><span id="toastT"></span></div></div></figure>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="strip" aria-label="Everything inside">
+  <p>Everything in one small app</p>
+  <div class="track" id="chips">
+    <span class="chip"><svg class="ic"><use href="#i-wallet"/></svg>Monthly budget</span>
+    <span class="chip"><svg class="ic"><use href="#i-repeat"/></svg>Recurring bills</span>
+    <span class="chip"><svg class="ic"><use href="#i-bell"/></svg>Limit alerts</span>
+    <span class="chip"><svg class="ic"><use href="#i-camera"/></svg>Receipt photos</span>
+    <span class="chip"><svg class="ic"><use href="#i-pie"/></svg>Spending donut</span>
+    <span class="chip"><svg class="ic"><use href="#i-cal"/></svg>Calendar view</span>
+    <span class="chip"><svg class="ic"><use href="#i-tag"/></svg>Custom categories</span>
+    <span class="chip"><svg class="ic"><use href="#i-search"/></svg>Search every entry</span>
+    <span class="chip"><svg class="ic"><use href="#i-cloud"/></svg>Backup &amp; restore</span>
+    <span class="chip"><svg class="ic"><use href="#i-moon"/></svg>Light &amp; dark</span>
+    <span class="chip"><svg class="ic"><use href="#i-lock"/></svg>Private by design</span>
+  </div>
+</div>
+
+<!-- ═══════════ FEATURES ═══════════ -->
+<section id="features">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="kicker"><svg class="ic"><use href="#i-grid"/></svg>What you get</span>
+      <h2>Everything you need, <em class="serif">nothing</em> you don't.</h2>
+      <p class="sub">Built for daily use — quick to add, clear to read, and honest about your money.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card c4 reveal">
+        <div class="icon"><svg class="ic"><use href="#i-plus"/></svg></div>
+        <h3>Add an expense in seconds</h3>
+        <p>Amount, category, payment method, date. Pick, type, done — so you actually keep logging.</p>
+        <div class="snip" style="margin-top:1.2rem">
+          <div class="input"><span>Amount</span> Rs 1,250<i class="caret"></i><div class="go"><svg class="ic"><use href="#i-check"/></svg></div></div>
+          <div class="pills"><i style="--c:#4f46e5">Food</i><i style="--c:#6366f1">Transport</i><i style="--c:#7c74ff">Shopping</i><i style="--c:#4338ca">Bills</i><i style="--c:#818cf8">Health</i></div>
+        </div>
+      </article>
+
+      <article class="card c2 reveal" style="--d:.08s">
+        <div class="icon"><svg class="ic"><use href="#i-bell"/></svg></div>
+        <h3>Limit alerts</h3>
+        <p>Get warned before you overspend, not after.</p>
+        <div class="alerts" style="margin-top:1.1rem">
+          <div class="alert al1">On track<small>40%</small></div>
+          <div class="alert al2">Close to limit<small>80%</small></div>
+          <div class="alert al3">Over limit<small>100%</small></div>
+        </div>
+      </article>
+
+      <article class="card c2 reveal">
+        <div class="icon"><svg class="ic"><use href="#i-pie"/></svg></div>
+        <h3>See where it goes</h3>
+        <p>A donut by category, compared with last month.</p>
+        <div class="snip" style="margin-top:1.1rem;min-height:0"><div class="donut"><b><strong>Rs 48k</strong>spent</b></div></div>
+      </article>
+
+      <article class="card c2 reveal" style="--d:.08s">
+        <div class="icon"><svg class="ic"><use href="#i-repeat"/></svg></div>
+        <h3>Recurring, handled</h3>
+        <p>Rent, subscriptions, EMIs — added automatically or as a reminder.</p>
+        <div class="snip" style="margin-top:1.1rem;min-height:0">
+          <div class="row"><span class="ico" style="background:#4f46e5"><svg class="ic"><use href="#i-home"/></svg></span><span class="grow">Rent<small>Monthly · 1st</small></span><span class="neg">−Rs 25,000</span></div>
+          <div class="row"><span class="ico" style="background:#7c74ff"><svg class="ic"><use href="#i-bolt"/></svg></span><span class="grow">Electricity<small>Monthly · 12th</small></span><span class="neg">−Rs 4,200</span></div>
+        </div>
+      </article>
+
+      <article class="card c2 reveal" style="--d:.16s">
+        <div class="icon"><svg class="ic"><use href="#i-cal"/></svg></div>
+        <h3>Calendar view</h3>
+        <p>Spot heavy-spend days at a glance.</p>
+        <div class="snip" style="margin-top:1.1rem;min-height:0">
+          <div class="cal">
+            <span class="h">M</span><span class="h">T</span><span class="h">W</span><span class="h">T</span><span class="h">F</span><span class="h">S</span><span class="h">S</span>
+            <span style="--h:10">1</span><span style="--h:35">2</span><span>3</span><span style="--h:20">4</span><span style="--h:60">5</span><span>6</span><span style="--h:15">7</span>
+            <span>8</span><span style="--h:45">9</span><span style="--h:12">10</span><span class="today">11</span><span>12</span><span style="--h:75">13</span><span>14</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c2 reveal">
+        <div class="icon"><svg class="ic"><use href="#i-camera"/></svg></div>
+        <h3>Receipt photos</h3>
+        <p>Snap a bill and keep it with the entry.</p>
+        <div class="snip" style="margin-top:1.1rem;display:grid;place-items:center;padding-bottom:1.4rem"><div class="receipt"><i></i><i></i><i></i><i></i><b>Rs 1,250</b></div></div>
+      </article>
+
+      <article class="card c4 reveal" style="--d:.08s">
+        <div class="icon"><svg class="ic"><use href="#i-tag"/></svg></div>
+        <h3>Make categories your own</h3>
+        <p>Name it, colour it, and pick from 500+ icons with built-in search — "dog", "rent" or "doctor" just work.</p>
+        <div class="snip" style="margin-top:1.2rem;min-height:0">
+          <div class="mini-grid">
+            <span style="--c:#4f46e5"><svg class="ic"><use href="#i-food"/></svg></span><span style="--c:#6366f1"><svg class="ic"><use href="#i-bus"/></svg></span><span style="--c:#4338ca"><svg class="ic"><use href="#i-cart"/></svg></span><span style="--c:#7c74ff"><svg class="ic"><use href="#i-bolt"/></svg></span><span style="--c:#5b54f0"><svg class="ic"><use href="#i-paw"/></svg></span><span style="--c:#3f37c9"><svg class="ic"><use href="#i-home"/></svg></span><span style="--c:#818cf8"><svg class="ic"><use href="#i-target"/></svg></span><span style="--c:#4f46e5"><svg class="ic"><use href="#i-wallet"/></svg></span><span style="--c:#6a5cff"><svg class="ic"><use href="#i-bell"/></svg></span><span style="--c:#4338ca"><svg class="ic"><use href="#i-phone"/></svg></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LIMIT / COMPARE ═══════════ -->
+<section style="padding-top:1rem">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="kicker"><svg class="ic"><use href="#i-target"/></svg>Budget intelligence</span>
+      <h2>A limit that <em class="serif">talks</em> back.</h2>
+      <p>Set a monthly limit and watch your pace. My Expenses shows what's left, your daily average and how this month compares with the last.</p>
+      <ul class="tick">
+        <li>Monthly spending limit with live progress</li>
+        <li>Alerts as you near and pass the limit</li>
+        <li>Month-vs-month comparison by category</li>
+      </ul>
+      <a class="btn btn-primary" href="#download"><svg class="ic"><use href="#i-down"/></svg>Get the app</a>
+    </div>
+    <div class="panel reveal" style="--d:.12s" id="panel">
+      <div class="toggle" role="tablist" aria-label="Preview">
+        <span class="pillbg"></span>
+        <button role="tab" aria-selected="true" data-to="0">Current month</button>
+        <button role="tab" aria-selected="false" data-to="1">Compare</button>
+      </div>
+      <div data-pane class="on">
+        <div class="stats"><div><small>Spent</small><strong>Rs 48,200</strong></div><div><small>Limit</small><strong>Rs 60,000</strong></div><div><small>Left</small><strong class="pos">Rs 11,800</strong></div><div><small>Daily average</small><strong>Rs 1,607</strong></div></div>
+        <div class="bigbar"><i data-w="80%"></i></div>
+        <small style="color:var(--muted)">80% of your limit used</small>
+        <div class="panel-note"><svg class="ic"><use href="#i-bell"/></svg>You're close to your limit — slow down a little.</div>
+      </div>
+      <div data-pane>
+        <div class="stats"><div><small>This month</small><strong>Rs 48,200</strong></div><div><small>Last month</small><strong>Rs 53,900</strong></div></div>
+        <div style="margin-top:1.3rem;display:grid;gap:.9rem">
+          <div><small style="color:var(--muted)">This month</small><div class="bigbar" style="margin:.3rem 0"><i data-w="80%"></i></div></div>
+          <div><small style="color:var(--muted)">Last month</small><div class="bigbar" style="margin:.3rem 0"><i data-w="90%" style="background:linear-gradient(90deg,#8b83ff,#6c63f0)"></i></div></div>
+        </div>
+        <div class="panel-note"><svg class="ic"><use href="#i-check"/></svg>You spent Rs 5,700 less than last month.</div>
+      </div>
+      <p style="font-size:.74rem;color:var(--muted);margin-top:1rem">Sample numbers for illustration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HOW IT WORKS ═══════════ -->
+<section class="dark-sec" id="how">
+  <div class="wrap">
+    <div class="head center reveal" style="margin-bottom:0">
+      <span class="kicker"><svg class="ic"><use href="#i-list"/></svg>How it works</span>
+      <h2>From first tap to <em class="serif">full picture</em>.</h2>
+      <p class="sub">Four simple steps. No sign-up, no setup wizard.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="orb"><svg class="ic"><use href="#i-phone"/></svg></div><small>STEP 1</small><h3>Install</h3><p>Download the APK and open it. Nothing to register.</p></div>
+      <div class="step reveal" style="--d:.1s"><div class="orb"><svg class="ic"><use href="#i-target"/></svg></div><small>STEP 2</small><h3>Set your limit</h3><p>Choose a monthly budget and your alert level.</p></div>
+      <div class="step reveal" style="--d:.2s"><div class="orb"><svg class="ic"><use href="#i-plus"/></svg></div><small>STEP 3</small><h3>Log as you spend</h3><p>Add expenses and income, attach a receipt, repeat bills.</p></div>
+      <div class="step reveal" style="--d:.3s"><div class="orb"><svg class="ic"><use href="#i-chart"/></svg></div><small>STEP 4</small><h3>Review</h3><p>Reports, compare and calendar show exactly where it went.</p></div>
+    </div>
+    <div class="tilt-wrap" id="tilt"><figure class="phone"><div class="screen"><img src="screens/reports.webp" alt="Reports screen with spending donut chart" loading="lazy" width="600" height="1333"></div></figure></div>
+  </div>
+</section>
+
+<!-- ═══════════ SEE IN ACTION ═══════════ -->
+<section id="see">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="kicker"><svg class="ic"><use href="#i-phone"/></svg>See it in action</span>
+      <h2>Real screens, <em class="serif">real</em> app.</h2>
+      <p class="sub">These are screenshots from the app itself. Pick a screen to explore.</p>
+    </div>
+    <div class="show reveal">
+      <div class="tabs" role="tablist" aria-label="App screens" id="tabs"></div>
+      <div class="stage2" id="stage2" aria-live="polite">
+        <div class="copy"><small id="sNum"></small><h3 id="sTitle"></h3><p id="sText"></p></div>
+        <div class="phones"><figure class="phone" id="sPhone"><div class="screen"><img id="sImg" src="screens/home.webp" alt="" width="600" height="1333"></div></figure></div>
+      </div>
+    </div>
+
+    <div class="gallery" aria-label="More screens" id="gallery">
+      <div class="track" id="gtrack">
+        <div class="gi"><figure class="phone"><div class="screen"><img src="screens/home.webp" alt="Home" loading="lazy" width="600" height="1333"></div></figure><span><b>01</b>Home</span></div>
+        <div class="gi"><figure class="phone"><div class="screen"><img src="screens/budget.webp" alt="Budget & limit" loading="lazy" width="600" height="1333"></div></figure><span><b>02</b>Budget & limit</span></div>
+        <div class="gi"><figure class="phone"><div class="screen"><img src="screens/history.webp" alt="History" loading="lazy" width="600" height="1333"></div></figure><span><b>03</b>History</span></div>
+        <div class="gi"><figure class="phone"><div class="screen"><img src="screens/reports.webp" alt="Reports" loading="lazy" width="600" height="1333"></div></figure><span><b>04</b>Reports</span></div>
+        <div class="gi"><figure class="phone"><div class="screen"><img src="screens/compare.webp" alt="Compare months" loading="lazy" width="600" height="1333"></div></figure><span><b>05</b>Compare months</span></div>
+        <div class="gi"><figure class="phone"><div class="screen"><img src="screens/income.webp" alt="Income" loading="lazy" width="600" height="1333"></div></figure><span><b>06</b>Income</span></div>
+        <div class="gi"><figure class="phone"><div class="screen"><img src="screens/recurring-form.webp" alt="Add recurring" loading="lazy" width="600" height="1333"></div></figure><span><b>07</b>Add recurring</span></div>
+        <div class="gi"><figure class="phone"><div class="screen"><img src="screens/recurring-form-2.webp" alt="Recurring schedule" loading="lazy" width="600" height="1333"></div></figure><span><b>08</b>Recurring schedule</span></div>
+        <div class="gi"><figure class="phone"><div class="screen"><img src="screens/new-category.webp" alt="New category" loading="lazy" width="600" height="1333"></div></figure><span><b>09</b>New category</span></div>
+        <div class="gi"><figure class="phone"><div class="screen"><img src="screens/categories.webp" alt="Categories" loading="lazy" width="600" height="1333"></div></figure><span><b>10</b>Categories</span></div>
+        <div class="gi"><figure class="phone"><div class="screen"><img src="screens/settings.webp" alt="Settings" loading="lazy" width="600" height="1333"></div></figure><span><b>11</b>Settings</span></div>
+        <div class="gi"><figure class="phone"><div class="screen"><img src="screens/settings-data.webp" alt="Backup & restore" loading="lazy" width="600" height="1333"></div></figure><span><b>12</b>Backup & restore</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ALERTS GAUGE ═══════════ -->
+<section class="dark-sec">
+  <div class="wrap alerts-grid">
+    <div class="reveal">
+      <span class="kicker"><svg class="ic"><use href="#i-bell"/></svg>Stay in control</span>
+      <h2>Spend with <em class="serif">awareness</em>, not guilt.</h2>
+      <p class="sub" style="margin-left:0">Choose when you want a nudge. The app tells you plainly where you stand — and lets you get on with your day.</p>
+      <div class="glass-list" style="margin-top:2rem">
+        <div class="glass"><div class="icon"><svg class="ic"><use href="#i-repeat"/></svg></div><div><h3>Bills that log themselves</h3><p>Weekly, monthly or yearly — added automatically, or as a reminder you confirm.</p></div></div>
+        <div class="glass"><div class="icon"><svg class="ic"><use href="#i-cloud"/></svg></div><div><h3>Backup you control</h3><p>Export a file, keep it anywhere, restore it on a new phone.</p></div></div>
+        <div class="glass"><div class="icon"><svg class="ic"><use href="#i-moon"/></svg></div><div><h3>Light &amp; dark</h3><p>Follows your phone's theme, easy on the eyes at night.</p></div></div>
+      </div>
+    </div>
+    <div class="reveal" style="--d:.12s">
+      <div class="orbit" id="orbit" style="--p:40;--tone:#34d399">
+        <div class="gauge"></div><div class="gauge-ticks"></div>
+        <div class="gauge-in"><strong id="gNum">40%</strong><span id="gTag">On track</span><small>of monthly limit used</small></div>
+      </div>
+      <div class="levels" role="group" aria-label="Try an alert level">
+        <button aria-pressed="true" data-p="40" data-t="On track" data-c="#34d399">40%</button>
+        <button aria-pressed="false" data-p="80" data-t="Close to limit" data-c="#fbbf24">80%</button>
+        <button aria-pressed="false" data-p="100" data-t="Over limit" data-c="#fb7185">100%</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PRIVACY BAND ═══════════ -->
+<section>
+  <div class="wrap">
+    <div class="stat-band reveal">
+      <span class="kicker" style="color:rgba(255,255,255,.8)"><svg class="ic"><use href="#i-shield"/></svg>Private by design</span>
+      <h2>Your money is your <em class="serif" style="color:#fff">business</em>.</h2>
+      <p class="sub">There's no server and no sign-up. Everything is stored on your phone, and a backup is just a file you control.</p>
+      <div class="nums">
+        <div><strong data-count="0">0</strong><span>accounts to create</span></div>
+        <div><strong data-count="0">0</strong><span>ads, ever</span></div>
+        <div><strong data-count="500" data-suffix="+">500+</strong><span>category icons</span></div>
+        <div><strong data-count="100" data-suffix="%">100%</strong><span>stored on your phone</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section id="faq" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="head center reveal"><span class="kicker"><svg class="ic"><use href="#i-search"/></svg>Questions</span><h2>Good to <em class="serif">know</em>.</h2></div>
+    <div class="faq reveal">
+      <details open><summary>Is it really free?</summary><p>Yes. There are no ads, no subscription and no account to create.</p></details>
+      <details><summary>Where is my data stored?</summary><p>Only on your phone, in the app's own database. Nothing is uploaded anywhere.</p></details>
+      <details><summary>What if I change or lose my phone?</summary><p>Use Settings → Back up to save a file, then Restore on the new phone. Note that a backup holds your records, not the receipt photos.</p></details>
+      <details><summary>Can it add my rent automatically?</summary><p>Yes. Create a recurring item — weekly, monthly or yearly — and choose to have it added automatically or to be reminded first.</p></details>
+      <details><summary>Does it work on iPhone?</summary><p>Not yet. The app is currently available for Android as an APK.</p></details>
+      <details><summary>How do I install an APK?</summary><p>Download it, open the file, and allow "Install unknown apps" for your browser if Android asks. Then tap Install.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ DOWNLOAD ═══════════ -->
+<section id="download" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="dl reveal">
+      <img class="app" src="icon.png" alt="My Expenses app icon" width="96" height="96">
+      <h2>Take control of your <em class="serif">spending</em>.</h2>
+      <p class="sub">Free for Android. Install in under a minute.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="https://github.com/talha-rehaman/expense_management_app/releases/latest/download/my-expenses.apk"><svg class="ic"><use href="#i-down"/></svg>Download APK</a>
+      </div>
+      <ol class="install">
+        <li>Download the APK to your phone</li>
+        <li>Open it and allow installs from this source if asked</li>
+        <li>Tap Install, then open My Expenses</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 My Expenses</span><span>Made for people who like to know where their money went.</span></div></footer>
+
+<script src="main.js"></script>
+</body>
+</html>
