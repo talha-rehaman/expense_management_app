@@ -153,6 +153,7 @@
 
   /* interactive screens */
   var DUR = 5000;
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
   var items = [
     { icon: 'home', t: 'Home & budget', img: 'budget', g: ['#4f46e5', '#8b83ff'], d: 'Your balance, spending limit and the last seven days — the whole month in one glance.' },
     { icon: 'pie', t: 'Reports', img: 'reports', g: ['#5b4be0', '#a79bff'], d: 'A donut of where the money went, by category, for any date range.' },
@@ -160,13 +161,21 @@
     { icon: 'list', t: 'History & search', img: 'history', g: ['#6247e6', '#b3a8ff'], d: 'Every entry in one list, with search and a calendar view when you want it.' },
     { icon: 'repeat', t: 'Recurring bills', img: 'recurring-form', g: ['#4f46e5', '#9b8cff'], d: 'Rent, subscriptions and EMIs: choose a schedule and let the app handle it.' },
     { icon: 'tag', t: 'Your categories', img: 'new-category', g: ['#3f4fd8', '#8aa0ff'], d: 'Create a category and find its icon by searching — over 500 to choose from.' },
-    { icon: 'cloud', t: 'Backup & restore', img: 'settings-data', g: ['#4a3fd0', '#8f88ff'], d: 'Export your records to a file and bring them back on any phone.' }
+    { icon: 'cloud', t: 'Backup & restore', img: 'settings-data', g: ['#4a3fd0', '#8f88ff'], d: 'Export your records to a file and bring them back on any phone.' },
+    { icon: 'chat', t: 'Quick add', img: 'quick-add', g: ['#4f46e5', '#8b83ff'], d: 'Type “spent 500 on petrol” or a Roman Urdu sentence — the amount and category are filled in for you.' },
+    { icon: 'scan', t: 'Scan receipt', img: 'scan-receipt', g: ['#5b4be0', '#a79bff'], d: 'Photograph a bill. The amount, date and shop are read on your phone and shown as a draft to confirm.' },
+    { icon: 'wallet', t: 'Accounts & transfers', img: 'accounts', g: ['#4338ca', '#7c74ff'], d: 'Cash, JazzCash, Easypaisa and bank balances in one place. Record transfers instead of fake expenses.' },
+    { icon: 'users', t: 'Lending & borrowing', img: 'lending', g: ['#6247e6', '#b3a8ff'], d: 'Who owes you, whom you owe, partial repayments and a WhatsApp reminder — outside your budget.' },
+    { icon: 'flag', t: 'Savings committee', img: 'committee', g: ['#4f46e5', '#9b8cff'], d: 'Track every contribution and your payout turn, with due dates and overdue alerts.' },
+    { icon: 'target', t: 'Savings goals', img: 'savings-goals', g: ['#3f4fd8', '#8aa0ff'], d: 'Set a target and a date. The app works out how much to save each month.' },
+    { icon: 'bell', t: 'Auto-capture (beta)', img: 'auto-capture', g: ['#4a3fd0', '#8f88ff'], d: 'Payment notifications become drafts you confirm. You choose the apps; the text never leaves your phone.' },
+    { icon: 'lock', t: 'Privacy & data', img: 'settings-privacy', g: ['#5b4be0', '#a79bff'], d: 'Optional PIN, daily reminder, backup with receipt photos, and CSV export for Excel.' }
   ];
   var tabs = $('#tabs'), idx = 0, timer = null, paused = false, visible = false;
   items.forEach(function (it, i) {
     var b = document.createElement('button');
     b.className = 'tab'; b.setAttribute('role', 'tab');
-    b.innerHTML = '<span class="icon"><svg class="ic"><use href="#i-' + it.icon + '"/></svg></span>' + it.t + '<span class="n">0' + (i + 1) + '</span><span class="prog"></span>';
+    b.innerHTML = '<span class="icon"><svg class="ic"><use href="#i-' + it.icon + '"/></svg></span>' + it.t + '<span class="n">' + pad(i + 1) + '</span><span class="prog"></span>';
     b.addEventListener('click', function () { select(i, true); });
     tabs.appendChild(b);
     new Image().src = 'screens/' + it.img + '.webp';
@@ -180,7 +189,7 @@
       var pr = $('.prog', t); pr.style.animation = 'none'; void pr.offsetWidth; pr.style.animation = '';
     });
     st.style.setProperty('--g1', it.g[0]); st.style.setProperty('--g2', it.g[1]);
-    $('#sNum').textContent = 'SCREEN 0' + (i + 1) + ' / 0' + items.length;
+    $('#sNum').textContent = 'SCREEN ' + pad(i + 1) + ' / ' + pad(items.length);
     $('#sTitle').textContent = it.t; $('#sText').textContent = it.d;
     var ph = $('#sPhone'), img = $('#sImg');
     img.src = 'screens/' + it.img + '.webp'; img.alt = it.t + ' screen';
