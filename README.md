@@ -1,3 +1,3 @@
-# My Expenses: landing page
+# Ledgerly: landing page
 
-Static landing page for the My Expenses Android app.
+Static landing page for the Ledgerly Android app.
